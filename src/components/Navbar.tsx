@@ -1,9 +1,6 @@
-import { useState } from "react"
 import { Link } from "react-router-dom"
 
 export default function Navbar(){
-    const [open, setOpen] = useState(false);
-
     return(
         <nav className="bg-[#0E1F30] text-white shadow-lg">
             <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
@@ -13,7 +10,9 @@ export default function Navbar(){
                 </Link>
 
                 <ul className="hidden md:flex space-x-8 text-lg font-medium">
-
+                    <Link to="/" className="">
+                        Inicio
+                    </Link>
                 </ul>
             </div>
         </nav>
