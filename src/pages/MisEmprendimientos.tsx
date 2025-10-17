@@ -2,6 +2,7 @@ import Aside from "../components/Aside"
 import { useState } from "react"
 import { FaPlus } from "react-icons/fa";
 import { Link } from "react-router-dom"
+import Layout from "../components/Layout";
 
 
 interface Emprendimiento{
@@ -27,29 +28,26 @@ export default function MisEmprendimientos(){
         }
     ])
     return(
-        <div className="flex flex-row h-screen">
-            <Aside userType="emprendedor" onLogout={() => {}}/>
-            
-            <div className="w-[2px] h-[85%] m-auto bg-[#0e2bd370] mx-4 rounded-full"></div>
-
+        <Layout userType="emprendedor" onLogout={() => {}}>
+        <div className="flex flex-row">
             <main className="flex-1 p-10 mt-5">
-                <h1 className="text-3xl font-bold text-white mb-10">Mis Emprendimientos</h1>
+                <h1 className="mb-10 text-3xl font-bold text-white">Mis Emprendimientos</h1>
                 
                 {emprendimientos.length === 0 ? (
                     <Link 
                         to="/agregar-emprendimiento" 
-                        className="flex flex-col items-center justify-center border-2 border-dashed border-gray-400 bg-white rounded-2xl shadow-sm h-64 hover:border-blue-500 hover:bg-blue-50 transition-colors"
+                        className="flex flex-col items-center justify-center h-64 transition-colors bg-white border-2 border-gray-400 border-dashed shadow-sm rounded-2xl hover:border-blue-500 hover:bg-blue-50"
                     >
-                        <FaPlus className="text-4xl text-blue-500 mb-3"/>
+                        <FaPlus className="mb-3 text-4xl text-blue-500"/>
                         <p className="text-lg font-semibold text-gray-600">Agregar emprendimiento</p>
                     </Link>
                 ):(
-                    <div className="grid grid-cols-1 sm:grid-cols-3 lg-grid-cols-3 gap-6">
+                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 lg-grid-cols-3">
                         {emprendimientos.map((e) => (
                             <div key={e.id} className="bg-[#0f1327] rounded-2xl shadow-md hover:shadow-lg p-6 transition-all cursor-pointer hover:-translate-y-1">
                                 <h2 className="text-2xl font-bold text-[#0e2ee4] mb-2">{e.titulo}</h2>
-                                <p className="text-white mb-4">{e.descripcion}</p>
-                                <p className="text-gray-400 font-medium">Creado el: {e.fechaCreacion}</p>
+                                <p className="mb-4 text-white">{e.descripcion}</p>
+                                <p className="font-medium text-gray-400">Creado el: {e.fechaCreacion}</p>
                             </div>
                         ))}
 
@@ -60,8 +58,7 @@ export default function MisEmprendimientos(){
                     </div>
                 )}
             </main>
-
-            
         </div>
+        </Layout>
     )
 }

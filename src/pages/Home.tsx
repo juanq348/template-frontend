@@ -40,13 +40,13 @@ export default function Home() {
     ]);
 
     return (
-        <Layout userType="inversionista" onLogout={() => {}}>
+        <Layout userType="emprendedor" onLogout={() => {}}>
             <div className="flex flex-row min-h-screen text-gray-900">
                 
 
                 {/* Main con scroll */}
                 <main className="flex-1 p-8 overflow-y-auto">
-                    <h1 className="text-3xl font-bold mb-8 text-blue-800">Emprendimientos disponibles</h1>
+                    <h1 className="mb-8 text-3xl font-bold text-blue-800">Emprendimientos disponibles</h1>
 
                     <div className="flex flex-col gap-20 w-[60%] m-auto">
                     {emprendimientos.map((e) => (
@@ -61,16 +61,16 @@ export default function Home() {
                                     <h2 className="text-4xl font-semibold text-[#0d2fee]">{e.nombre}</h2>
                                     <span className="text-gray-300">Publicado el {e.fecha}</span>
                                 </div>
-                                <p className="text-white mt-2 mb-4">{e.descripcion}</p>
+                                <p className="mt-2 mb-4 text-white">{e.descripcion}</p>
                                 <div className="flex justify-center">
                                     {e.logo ? (
                                     <img
                                         src={e.logo}
                                         alt={e.nombre}
-                                        className="w-max h-90 object-cover rounded-lg "
+                                        className="object-cover rounded-lg w-max h-90 "
                                     />
                                     ) : (
-                                    <div className="w-160 h-90 bg-gray-200 flex items-center justify-center rounded-lg text-gray-500 font-semibold">
+                                    <div className="flex items-center justify-center font-semibold text-gray-500 bg-gray-200 rounded-lg w-160 h-90">
                                         Sin logo
                                     </div>
                                     )}
